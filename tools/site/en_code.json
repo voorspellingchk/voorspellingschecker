@@ -1,5 +1,17 @@
 [
  [
+  "<p class=\"res\">Uitslag: ",
+  "<p class=\"res\">Result: "
+ ],
+ [
+  "'<span class=\"tag\">peilingbattle</span>'",
+  "'<span class=\"tag\">poll battle</span>'"
+ ],
+ [
+  "Alle ${rows.length} peilers bekijken",
+  "All ${rows.length} pollsters"
+ ],
+ [
   "<html lang=\"nl\">",
   "<html lang=\"en\">"
  ],

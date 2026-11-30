@@ -129,6 +129,14 @@ th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertic
 #toast.on{opacity:1}
 [hidden]{display:none!important}
 body:not(.pub) .pubonly,body.pub .edonly{display:none!important}
+.battle{margin:12px 0 4px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--raised)}
+.battle h4{margin:0 0 4px;font-size:15px}.battle .res{margin:0 0 10px;color:var(--yel-ink);font-weight:600;font-size:14px}
+.battle ol{list-style:none;margin:0;padding:0}.battle li{background:none;border:0;box-shadow:none;border-radius:0;margin:0;display:grid;grid-template-columns:minmax(0,190px) 1fr;gap:10px;align-items:center;padding:3px 0;font-size:14px}
+.battle li .nm small{color:var(--mute);font-weight:400}.battle .bbar{display:flex;align-items:center;gap:8px}.battle .bbar i{display:block;height:12px;border-radius:6px;background:var(--blue);min-width:4px}
+.battle li.top .bbar i{background:var(--ok)}.battle li.bad .bbar i{background:var(--no)}.battle li.top .nm{font-weight:700}
+.battle details{margin-top:6px}.battle summary{cursor:pointer;color:var(--mute);font-size:14px}
+@media (max-width:700px){.battle li{grid-template-columns:minmax(0,130px) 1fr}}
+
 .pcard{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:24px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 0 18px}
 .pimg canvas{width:100%;height:auto;border-radius:12px;display:block;border:1px solid var(--line);cursor:pointer}
 .pkind{margin:0 0 10px;color:var(--mute);font-size:14px}.pkind b{color:var(--yel-ink)}
@@ -344,14 +352,21 @@ const predSrc=p=>{const u=origSrc(p),n=p.outlet||(u?hostOf(u):'');return n?sA(u,
 const noteTxt=c=>(c.note||'').replace(/\s*(?:Bron|Source):\s*[^.]*\.?\s*$/,'');
 const chkSrc=c=>{const u=srcUrl(c),own=isOwnX(u),r=srcRest(c),m=(c.note||'').match(/(?:Bron|Source):\s*([^.]+)\.?\s*$/);const n=(m&&m[1].trim())||(r&&r.length<=40?r:'')||(u&&!own?hostOf(u):'');return n?sA(own?'':u,n):''};
 const xLink=p=>{const x=xPost(p);return x?sA(x,'onze post op X'):''};
+
+function battleHTML(p){const b=p.battle;if(!b||!Array.isArray(b.entries)||!Array.isArray(b.result))return'';
+  const rows=b.entries.map(e=>({...e,err:e.values.reduce((a,v,i)=>a+Math.abs(v-b.result[i]),0)/b.result.length})).sort((x,y)=>x.err-y.err),mx=Math.max(...rows.map(r=>r.err),1);
+  const li=(r,i)=>`<li class="${i<3?'top':r.err>2?'bad':''}"><span class="nm">${i+1}. ${esc(r.name)}${r.outlet?` <small>${esc(r.outlet)}</small>`:''}</span><span class="bbar"><i style="width:${(r.err/mx*100).toFixed(1)}%"></i>${nl(r.err.toFixed(1))} pt mis</span></li>`;
+  const res=(b.parties||[]).map((n,i)=>`${esc(n)} ${nl((+b.result[i]).toFixed(1))}%`).join(' · ');
+  return `<div class="battle"><h4>Peilingbattle: wie zat er het dichtst bij?</h4><p class="res">Uitslag: ${res}</p><p class="count" style="margin:0 0 8px">Gemiddelde afwijking per peiler bij ${esc((b.parties||[]).join(', '))}, in procentpunten.</p><ol>${rows.slice(0,5).map(li).join('')}</ol>${rows.length>5?`<details><summary>Alle ${rows.length} peilers bekijken</summary><ol start="6">${rows.slice(5).map((r,i)=>li(r,i+5)).join('')}</ol></details>`:''}${b.note?`<p class="count" style="margin:8px 0 0">${esc(b.note)}</p>`:''}</div>`}
 function card(p,ro){
   const v=p.verdict||'open',checks=p.checks||[];
   return `<article class="card" id="${ro?'pc':'c'}-${esc(p.id)}">
   <span class="stamp v-${v}">${V[v][0]}</span>
   <div class="head">${whoLine(p)}
   <p class="claim">${esc(p.claim)}</p>
-  <div class="meta"><span>Gezegd ${fmt(p.saidOn)}${predSrc(p)?' · '+predSrc(p):''}</span>${!origSrc(p)&&!PUB?'<span class="tag">bron nog niet gevonden</span>':''}${xLink(p)?`<span>${xLink(p)}</span>`:''}${p.targetDate?`<span>Doeldatum ${fmt(p.targetDate)}</span>`:''}<span>${p.nextCheck?`Volgende check <b style="color:${p.nextCheck<=today()?'var(--no)':'inherit'}">${fmt(p.nextCheck)}</b>`:'Afgerond'}</span>${p.recurrence==='yearly'?'<span class="tag">jaarlijkse check</span>':''}${p.by==='scan'?'<span class="tag">auto-scan</span>':''}${p.by==='x-archief'?'<span class="tag">X-archief</span>':''}</div></div>
+  <div class="meta"><span>Gezegd ${fmt(p.saidOn)}${predSrc(p)?' · '+predSrc(p):''}</span>${!origSrc(p)&&!PUB?'<span class="tag">bron nog niet gevonden</span>':''}${xLink(p)?`<span>${xLink(p)}</span>`:''}${p.targetDate?`<span>Doeldatum ${fmt(p.targetDate)}</span>`:''}<span>${p.nextCheck?`Volgende check <b style="color:${p.nextCheck<=today()?'var(--no)':'inherit'}">${fmt(p.nextCheck)}</b>`:'Afgerond'}</span>${p.recurrence==='yearly'?'<span class="tag">jaarlijkse check</span>':''}${p.by==='scan'?'<span class="tag">auto-scan</span>':''}${p.by==='x-archief'?'<span class="tag">X-archief</span>':''}${p.battle?'<span class="tag">peilingbattle</span>':''}</div></div>
   ${p.quote?`<p class="note" style="margin:8px 0 0">“${esc(p.quote)}”</p>`:''}
+  ${battleHTML(p)}
   ${(PUB||ro)?'':`<div class="tweet" data-tw="${esc(p.id)}">${esc(p.tweet||tweetFor(p))}</div><div class="row"><button class="ghost" data-copy="${esc(p.id)}">Kopieer tweet</button><a class="btn ghost" target="_blank" rel="noopener" href="https://x.com/intent/post?text=${encodeURIComponent(p.tweet||tweetFor(p))}">Plaats op X</a></div>`}
   <details class="dossier"><summary>Dossier, checks en oordeel${checks.length?` (${checks.length})`:''}</summary>${imgCredit(p)}
    ${p.metric?.label?`<div class="fig" data-fig="${esc(p.id)}" style="height:280px"><svg></svg></div>${chartLegend(p)}<p class="count">${esc(p.metric.label)}${p.metric.unit?' ('+esc(p.metric.unit)+')':''}${p.metric.target!=null?` · voorspelde waarde: ${esc(p.metric.target)}`:''}</p>${credit(p)}`:''}

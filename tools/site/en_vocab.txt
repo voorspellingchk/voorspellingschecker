@@ -86,6 +86,7 @@ bandpass
 bank
 bar
 baseline
+battle
 bbc
 bcc
 before
@@ -858,6 +859,7 @@ pdone
 pdownload
 people
 per
+percentages
 performance
 person
 personwho
@@ -897,6 +899,7 @@ politicians
 politics
 politiek
 poll
+pollsters
 poly
 polyline
 pop
@@ -1029,6 +1032,7 @@ route
 routes
 routing
 row
+rows
 run
 runs
 safari
@@ -1395,4 +1399,3 @@ your
 yourself
 yrs
 yyyy
-percentages

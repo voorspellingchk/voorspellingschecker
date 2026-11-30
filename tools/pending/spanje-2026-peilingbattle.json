@@ -1,0 +1,262 @@
+{
+ "saidOn": "2026-11-23",
+ "targetDate": "2026-11-29",
+ "recurrence": "once",
+ "nextCheck": null,
+ "lastChecked": "2026-11-30",
+ "metric": null,
+ "verdict": "partial",
+ "by": "scan",
+ "createdAt": "2026-11-30T20:40:00Z",
+ "editedAt": "2026-11-30T20:40:00Z",
+ "quote": "",
+ "sourceUrl": "https://mapaelectoral.es/encuestas/",
+ "topic": "politiek, verkiezingen Spanje",
+ "id": "spanje-2026-peilingbattle",
+ "who": "Spaanse peilers (24 peilingen)",
+ "role": "laatste peilingen voor de Spaanse verkiezingen van 29 november 2026",
+ "claim": "Spaanse verkiezingen van 29 november 2026: de PP wordt de grootste, en PP en Vox halen samen een meerderheid (176+ zetels).",
+ "outlet": "Mapa Electoral (overzicht van alle laatste peilingen)",
+ "sourceTitle": "Encuestas 29N: últimas encuestas elecciones generales 2026",
+ "battle": {
+  "parties": [
+   "PP",
+   "PSOE",
+   "Vox"
+  ],
+  "result": [
+   32.53,
+   28.87,
+   16.1
+  ],
+  "entries": [
+   {
+    "name": "GESOP",
+    "outlet": "El Periódico",
+    "values": [
+     32.9,
+     29.0,
+     17.5
+    ]
+   },
+   {
+    "name": "Sondaxe",
+    "outlet": "La Voz de Galicia",
+    "values": [
+     31.8,
+     27.8,
+     16.4
+    ]
+   },
+   {
+    "name": "Target Point",
+    "outlet": "El Debate",
+    "values": [
+     31.5,
+     28.8,
+     17.4
+    ]
+   },
+   {
+    "name": "Sigma Dos",
+    "outlet": "El Mundo",
+    "values": [
+     31.9,
+     28.6,
+     17.8
+    ]
+   },
+   {
+    "name": "SocioMétrica",
+    "outlet": "El Español",
+    "values": [
+     32.0,
+     29.0,
+     18.1
+    ]
+   },
+   {
+    "name": "Convergent Opinion",
+    "outlet": "",
+    "values": [
+     31.5,
+     29.3,
+     17.4
+    ]
+   },
+   {
+    "name": "EM-Analytics",
+    "outlet": "Electomanía",
+    "values": [
+     31.5,
+     28.9,
+     17.9
+    ]
+   },
+   {
+    "name": "DYM",
+    "outlet": "Henneo",
+    "values": [
+     33.0,
+     28.0,
+     18.0
+    ]
+   },
+   {
+    "name": "Winston",
+    "outlet": "Artículo14",
+    "values": [
+     31.1,
+     28.2,
+     17.7
+    ]
+   },
+   {
+    "name": "InvyMark",
+    "outlet": "laSexta",
+    "values": [
+     31.5,
+     28.7,
+     18.6
+    ]
+   },
+   {
+    "name": "Ateneo del Dato",
+    "outlet": "elDiario.es",
+    "values": [
+     32.1,
+     30.8,
+     17.6
+    ]
+   },
+   {
+    "name": "GAD3",
+    "outlet": "ABC / Vocento",
+    "values": [
+     31.1,
+     28.4,
+     18.1
+    ]
+   },
+   {
+    "name": "40dB",
+    "outlet": "El País / Cadena SER",
+    "values": [
+     31.8,
+     30.9,
+     17.3
+    ]
+   },
+   {
+    "name": "Celeste-Tel",
+    "outlet": "Onda Cero",
+    "values": [
+     31.8,
+     28.1,
+     18.9
+    ]
+   },
+   {
+    "name": "Data10*",
+    "outlet": "OKDiario",
+    "values": [
+     31.75,
+     27.8,
+     18.75
+    ]
+   },
+   {
+    "name": "IMOP",
+    "outlet": "El Confidencial",
+    "values": [
+     31.7,
+     27.4,
+     18.3
+    ]
+   },
+   {
+    "name": "Ipsos",
+    "outlet": "La Vanguardia",
+    "values": [
+     30.3,
+     29.8,
+     17.9
+    ]
+   },
+   {
+    "name": "NC Report",
+    "outlet": "La Razón",
+    "values": [
+     31.9,
+     27.2,
+     19.0
+    ]
+   },
+   {
+    "name": "AtlasIntel",
+    "outlet": "PollsterGraph",
+    "values": [
+     29.1,
+     29.8,
+     17.8
+    ]
+   },
+   {
+    "name": "Cluster17",
+    "outlet": "Agenda Pública",
+    "values": [
+     30.2,
+     32.6,
+     16.9
+    ]
+   },
+   {
+    "name": "SW Demoscopia",
+    "outlet": "La Séptima",
+    "values": [
+     30.1,
+     32.9,
+     15.3
+    ]
+   },
+   {
+    "name": "More in Common",
+    "outlet": "",
+    "values": [
+     28.9,
+     28.0,
+     19.8
+    ]
+   },
+   {
+    "name": "Hamalgama Métrica",
+    "outlet": "Vozpópuli",
+    "values": [
+     31.8,
+     25.4,
+     20.6
+    ]
+   },
+   {
+    "name": "CIS",
+    "outlet": "",
+    "values": [
+     24.7,
+     34.4,
+     15.6
+    ]
+   }
+  ],
+  "note": "*Data10: gemiddelde van de twee laatste peilingen. Voorlopige telling (99,99%), Spaans ministerie van Binnenlandse Zaken. Peilingen gepubliceerd op 20–23 november."
+ },
+ "checks": [
+  {
+   "date": "2026-11-30",
+   "verdict": "partial",
+   "note": "De PP won (32,5%) en PP+Vox halen 184 zetels, zoals de meeste peilingen zeiden, maar bijna allemaal schatten ze Vox (16,1%) te hoog in. Bron: Spaans ministerie van BZ",
+   "sources": "Spaans ministerie van Binnenlandse Zaken via The Objective",
+   "url": "https://theobjective.com/espana/politica/2026-11-29/resultados-elecciones-generales-espana-escanos-votos-29-n/"
+  }
+ ],
+ "tweet": "🇪🇸 Peilingbattle Spanje: welke peiler zat er het dichtst bij?\n\n🥇 GESOP: 0,6 punt mis\n🥈 Sondaxe: 0,7 (en het beste op zetels)\n🥉 Target Point: 0,8\n\nLaatste plek: het CIS, 4,6 punt mis. Dat gaf de PSOE als winnaar.\n\nVrijwel iedereen schatte Vox te hoog in."
+}

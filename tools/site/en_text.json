@@ -198,5 +198,12 @@
  "Een moment": "A point in time",
  ", zoals \"in 2029\": tot 10% van de looptijd ernaast is correct, tot een kwart deels.": ", such as \"in 2029\": off by up to 10% of the time span is correct, up to a quarter partly.",
  "Marges": "Ranges",
- ": binnen de voorspelde marge is correct. Daarbuiten meten we vanaf de dichtstbijzijnde grens. Bij \"meer dan\" of \"minder dan\" is het correct als de grens gehaald wordt.": ": inside the predicted range is correct. Outside it, we measure from the nearest end. For \"more than\" or \"less than\", it is correct if the threshold is met."
+ ": binnen de voorspelde marge is correct. Daarbuiten meten we vanaf de dichtstbijzijnde grens. Bij \"meer dan\" of \"minder dan\" is het correct als de grens gehaald wordt.": ": inside the predicted range is correct. Outside it, we measure from the nearest end. For \"more than\" or \"less than\", it is correct if the threshold is met.",
+ "Peilingbattle: wie zat er het dichtst bij?": "Poll battle: who got closest?",
+ "Uitslag: ": "Result: ",
+ "Gemiddelde afwijking per peiler bij ": "Average error per pollster on ",
+ ", in procentpunten.": ", in percentage points.",
+ " pt mis": " pts off",
+ "peilers bekijken": "pollsters",
+ "peilingbattle": "poll battle"
 }
