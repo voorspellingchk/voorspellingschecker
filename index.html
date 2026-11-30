@@ -69,7 +69,8 @@ button:disabled{opacity:.45;cursor:default}
 .meta{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute)}
 .meta span{white-space:nowrap}.meta a{color:var(--ink)}
 .stamp{position:absolute;top:16px;right:18px;background:var(--paper);font:700 13px "Space Grotesk",sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:5px 9px;border:2px solid currentColor;border-radius:4px;transform:rotate(-3deg)}
-.stamp[class*="v-"]{color:#fff;border-color:transparent;box-shadow:0 2px 6px rgba(0,0,0,.18)}.stamp.v-correct{background:#138a55}.stamp.v-incorrect{background:#cf3434}.stamp.v-partial{background:#c96a0c}.stamp.v-tooearly{background:#3b6bd8}.stamp.v-open{background:#6c7499}.stamp.v-onsched{background:#138a55}.stamp.v-offsched{background:#cf3434}
+.stamp[class*="v-"]{color:#fff;border-color:transparent;box-shadow:0 2px 6px rgba(0,0,0,.18)}.stamp.v-correct{background:#138a55}
+.stamp.v-battle{background:#7a3fd1;letter-spacing:.04em}.stamp.v-incorrect{background:#cf3434}.stamp.v-partial{background:#c96a0c}.stamp.v-tooearly{background:#3b6bd8}.stamp.v-open{background:#6c7499}.stamp.v-onsched{background:#138a55}.stamp.v-offsched{background:#cf3434}
 .wholine{display:flex;align-items:center;gap:10px}.wholine>span:last-child{min-width:0}.wholine>.plink:first-child,.wholine>.av{flex:none}
 .av{position:relative;flex:none;width:38px;height:38px;border-radius:50%;display:inline-grid;place-items:center;font:700 13px/1 "Space Grotesk",sans-serif;color:#fff;letter-spacing:.02em;overflow:hidden;box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--line2)}
 .av.org{border-radius:9px;font-size:11px}.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--paper)}
@@ -353,6 +354,7 @@ const noteTxt=c=>(c.note||'').replace(/\s*(?:Bron|Source):\s*[^.]*\.?\s*$/,'');
 const chkSrc=c=>{const u=srcUrl(c),own=isOwnX(u),r=srcRest(c),m=(c.note||'').match(/(?:Bron|Source):\s*([^.]+)\.?\s*$/);const n=(m&&m[1].trim())||(r&&r.length<=40?r:'')||(u&&!own?hostOf(u):'');return n?sA(own?'':u,n):''};
 const xLink=p=>{const x=xPost(p);return x?sA(x,'onze post op X'):''};
 
+const stampHTML=(p,v)=>p.battle?'<span class="stamp v-battle" title="Battle">⚔️ Battle</span>':`<span class="stamp v-${v}">${V[v][0]}</span>`;
 function battleHTML(p){const b=p.battle;if(!b||!Array.isArray(b.entries)||!Array.isArray(b.result))return'';
   const rows=b.entries.map(e=>({...e,err:e.values.reduce((a,v,i)=>a+Math.abs(v-b.result[i]),0)/b.result.length})).sort((x,y)=>x.err-y.err),mx=Math.max(...rows.map(r=>r.err),1);
   const li=(r,i)=>`<li class="${i<3?'top':r.err>2?'bad':''}"><span class="nm">${i+1}. ${esc(r.name)}${r.outlet?` <small>${esc(r.outlet)}</small>`:''}</span><span class="bbar"><i style="width:${(r.err/mx*100).toFixed(1)}%"></i>${nl(r.err.toFixed(1))} pt mis</span></li>`;
@@ -361,7 +363,7 @@ function battleHTML(p){const b=p.battle;if(!b||!Array.isArray(b.entries)||!Array
 function card(p,ro){
   const v=p.verdict||'open',checks=p.checks||[];
   return `<article class="card" id="${ro?'pc':'c'}-${esc(p.id)}">
-  <span class="stamp v-${v}">${V[v][0]}</span>
+  ${stampHTML(p,v)}
   <div class="head">${whoLine(p)}
   <p class="claim">${esc(p.claim)}</p>
   <div class="meta"><span>Gezegd ${fmt(p.saidOn)}${predSrc(p)?' · '+predSrc(p):''}</span>${!origSrc(p)&&!PUB?'<span class="tag">bron nog niet gevonden</span>':''}${xLink(p)?`<span>${xLink(p)}</span>`:''}${p.targetDate?`<span>Doeldatum ${fmt(p.targetDate)}</span>`:''}<span>${p.nextCheck?`Volgende check <b style="color:${p.nextCheck<=today()?'var(--no)':'inherit'}">${fmt(p.nextCheck)}</b>`:'Afgerond'}</span>${p.recurrence==='yearly'?'<span class="tag">jaarlijkse check</span>':''}${p.by==='scan'?'<span class="tag">auto-scan</span>':''}${p.by==='x-archief'?'<span class="tag">X-archief</span>':''}${p.battle?'<span class="tag">peilingbattle</span>':''}</div></div>
@@ -477,7 +479,7 @@ const numChecks=p=>(p.checks||[]).filter(c=>c.value!==''&&c.value!=null&&!isNaN(
 function tile(title,p,extra='',kicker=''){
   if(!p)return `<div class="tile"><h3>${title}</h3><p class="note">Nog niets om te tonen.</p></div>`;
   const v=p.verdict||'open';
-  return `<div class="tile" data-open="${esc(p.id)}"><h3>${title}</h3><span class="stamp v-${v}">${V[v][0]}</span><div class="head">${kicker?`<p class="kicker">${kicker}</p>`:''}${whoLine(p)}<p class="claim">${esc(p.claim)}</p><div class="meta"><span>Gezegd ${fmt(p.saidOn)}${predSrc(p)?' · '+predSrc(p):''}</span></div></div>${extra}</div>`;
+  return `<div class="tile" data-open="${esc(p.id)}"><h3>${title}</h3>${stampHTML(p,v)}<div class="head">${kicker?`<p class="kicker">${kicker}</p>`:''}${whoLine(p)}<p class="claim">${esc(p.claim)}</p><div class="meta"><span>Gezegd ${fmt(p.saidOn)}${predSrc(p)?' · '+predSrc(p):''}</span></div></div>${extra}</div>`;
 }
 function verdictBar(list,cls='minibar'){const n={correct:0,partial:0,incorrect:0,tooearly:0,open:0};list.forEach(p=>n[p.verdict||'open']++);const t=list.length||1;return `<div class="${cls}">${['correct','partial','incorrect','tooearly','open'].map(k=>n[k]?`<span title="${V[k][1]}: ${n[k]}" style="width:${n[k]/t*100}%;background:var(${VC[k]})"></span>`:'').join('')}</div>`}
 function track(p){
