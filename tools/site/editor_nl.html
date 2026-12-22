@@ -217,7 +217,7 @@ header .cta{position:relative;z-index:1;margin-top:18px}
 </div></section>
 <section class="band" id="v-post" hidden><div class="wrap">
   <div class="tools"><h2 style="font-size:32px;flex:1 1 auto">Posten</h2><div class="row" id="pfilters" style="margin:0"></div><label style="display:flex;flex-direction:row;gap:6px;align-items:center;font-size:15px"><input type="checkbox" id="psound" checked> Geluidseffecten</label><label style="display:flex;flex-direction:row;gap:6px;align-items:center;font-size:15px" title="Vertraagt het typen tot spreektempo, zodat een voice-over die de tekst voorleest in de video past"><input type="checkbox" id="pvopace"> Tempo voor voice-over</label></div>
-  <p class="note">Kant-en-klare posts met een geanimeerde video (de voorspelling wordt uitgetypt, de grafiek tekent zichzelf en dan valt het stempel met het oordeel) of een stilstaande afbeelding. Druk op ▶ Afspelen of klik op de afbeelding voor een voorbeeld. Controleer de tekst, download de video of afbeelding, open X of Bluesky met de tekst al ingevuld, voeg de afbeelding toe en druk op Posten. Voor Instagram: download de afbeelding en kopieer het bijschrift. Zet de bronlink in je eerste reply, niet in de post zelf. Vink daarna aan waar je hem gepost hebt.</p>
+  <p class="note">Kant-en-klare posts met een geanimeerde video (de voorspelling wordt uitgetypt, de grafiek tekent zichzelf en dan valt het stempel met het oordeel) of een stilstaande afbeelding. Druk op ▶ Afspelen of klik op de afbeelding voor een voorbeeld. Controleer de tekst, download de video of afbeelding, open X of Bluesky met de tekst al ingevuld, voeg de afbeelding toe en druk op Posten. Voor Instagram: download de afbeelding en kopieer het bijschrift. Zet de bronlink in je eerste reply, niet in de post zelf. Vink daarna aan dat je hem op X gepost hebt.</p>
   <div id="posts"></div>
 </div></section>
 <section class="band" id="v-nieuw" hidden><div class="wrap">
@@ -668,7 +668,7 @@ function postList(){
   return out.sort((x,y)=>y.date.localeCompare(x.date)||x.key.localeCompare(y.key));
 }
 const pst=k=>POSTS[pid(k)]||{};
-const pdone=s=>!!(s.x&&s.bsky&&s.ig);
+const pdone=s=>!!s.x;
 const ptext=o=>pst(o.key).text||o.text;
 function preply(o){const s=origSrc(o.p),c=o.kind==='prediction'?'':((o.c&&srcUrl(o.c))||(o.p.checks||[]).map(srcUrl).filter(Boolean).pop()||'');const L=[];if(s)L.push('Bron voorspelling: '+s);if(c&&c!==s)L.push('Bron check: '+c);return `${L.length?L.join('\n')+'\n\n':''}Alle checks: https://voorspellingschecker.nl`}
 
@@ -715,7 +715,7 @@ function pcardHtml(o,ag){const s=pst(o.key),t=ptext(o),k=esc(o.key),kd={predicti
       <a class="btn ghost" data-pb="${k}" href="${esc(burl(t))}" target="_blank" rel="noopener">Openen in Bluesky ↗</a>
       <button class="ghost" data-pcopy="i:${k}">Instagram: bijschrift kopiëren</button><button class="ghost" data-pcopy="v:${k}" title="Tekst voor een voice-over in CapCut, TikTok of Instagram">Voice-overtekst kopiëren</button>
      </div>
-     <div class="pst"><label class="pplan">Gepland op <input type="date" data-pplan="${k}" value="${esc(s.plan||'')}"> <select data-pptime="${k}"><option value="">tijd</option>${['07:30','08:00','12:30','17:00','20:30','21:30'].map(x=>`<option ${s.ptime===x?'selected':''}>${x}</option>`).join('')}</select></label>${[['x','X'],['bsky','Bluesky'],['ig','Instagram']].map(([f,lb])=>`<label><input type="checkbox" data-pmark="${f}|${k}" ${s[f]?'checked':''}> Gepost op ${lb}${s[f]?` <span class="count">${fmt(s[f])}</span>`:''}</label>`).join('')}
+     <div class="pst"><label class="pplan">Gepland op <input type="date" data-pplan="${k}" value="${esc(s.plan||'')}"> <select data-pptime="${k}"><option value="">tijd</option>${['07:30','08:00','12:30','17:00','20:30','21:30'].map(x=>`<option ${s.ptime===x?'selected':''}>${x}</option>`).join('')}</select></label><label><input type="checkbox" data-pmark="x|${k}" ${s.x?'checked':''}> Gepost op X${s.x?` <span class="count">${fmt(s.x)}</span>`:''}</label>
       <button class="ghost" data-pskip="${k}">${s.skip?'Toch tonen':'Overslaan'}</button></div>
     </div></article>`}
 function post(){
