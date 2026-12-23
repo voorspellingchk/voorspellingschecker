@@ -428,18 +428,18 @@ function chart(p,box){
     const vs=pts.map(q=>q.v).concat(routes.map(r=>r.v));
     if(tr&&said!=null){vs.push(tr.at(said));if(end!=null)vs.push(tr.at(end))}
     let lo=Math.min(...vs),hi=Math.max(...vs);if(lo===hi){lo-=1;hi+=1}{const pad=(hi-lo)*.06;if(lo>=0&&lo-pad<0)lo=0;else lo-=pad;hi+=pad}const tk=niceTicks(lo,hi);lo=tk.lo;hi=tk.hi;
-    const L=Math.max(46,Math.max(...tk.vals.map(v=>tk.fmt(v).length))*6.6+12),R=18,B=30,X=x=>L+(x-x0)/(x1-x0)*(W-L-R),narrow=W<520,unit=m.unit?' '+m.unit:'';
+    const L=Math.max(46,Math.max(...tk.vals.map(v=>tk.fmt(v).length))*6.6+12),R=18,B=W<520?40:30,X=x=>L+(x-x0)/(x1-x0)*(W-L-R),narrow=W<520,unit=m.unit?' '+m.unit:'';
     const cnt=(d,v,fin)=>`${fin&&!narrow?'laatste meting ':''}${String(d).slice(0,4)}: ${nl(v)}${unit}`;
     let stack=false;if(said!=null&&pts.length){const lab=`voorspeld ${fmt(p.saidOn)}`.length*6.4,xs=X(said),rt=xs+8+lab<W-R,a0=rt?xs+6:xs-6-lab,a1=rt?xs+6+lab:xs-6,vw=Math.max(...pts.map(q=>cnt(q.d,q.v,true).length))*7.6;stack=a1>W-R-vw-8&&a0<W-R}
     const T=stack?46:26,Y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
-    const pxYear=(W-L-R)/(x1-x0),step=pxYear>=29?1:pxYear>=15?2:5;
+    const pxYear=(W-L-R)/(x1-x0),yfs=narrow?12.5:11,ygap=narrow?44:30,step=[1,2,5,10,20,25,50,100].find(n=>n*pxYear>=ygap)||200,ylab=y=>step<5?(y-x0)%step===0:y%step===0;
     let g='';
     const now=yr(today()),xn=Math.min(Math.max(X(now),L),W-R);
     g+=`<rect x="${L}" y="${T-6}" width="${xn-L}" height="${H-B-T+6}" fill="var(--deep)" opacity=".6"/>`;
     if(xn<W-R)g+=`<line x1="${xn}" x2="${xn}" y1="${T-6}" y2="${H-B}" stroke="var(--mute)" stroke-width="1" opacity=".6"/><text x="${xn+4}" y="${H-B-6}" font-size="11" fill="var(--mute)">nu</text>`;
     let ref=null;if(said!=null){const before=pts.filter(q=>yr(q.d)<=said).pop(),after=pts.find(q=>yr(q.d)>=said);ref=before&&after?(before===after?before.v:before.v+(after.v-before.v)*((said-yr(before.d))/((yr(after.d)-yr(before.d))||1))):(m.baseline!=null&&m.baseline!==''?+m.baseline:null)}
     for(const v of tk.vals){g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--mute)">${tk.fmt(v)}</text>`}
-    for(let y=x0;y<=x1;y++){const x=X(y);g+=`<line x1="${x}" x2="${x}" y1="${H-B}" y2="${H-B+4}" stroke="var(--mute)"/>`;if((y-x0)%step===0)g+=`<text x="${x}" y="${H-B+17}" text-anchor="middle" font-size="11" fill="var(--mute)">${y}</text>`}
+    for(let y=x0;y<=x1;y++){const x=X(y);if(pxYear>=6||ylab(y))g+=`<line x1="${x}" x2="${x}" y1="${H-B}" y2="${H-B+4}" stroke="var(--mute)"/>`;if(ylab(y))g+=`<text x="${Math.min(x,W-16)}" y="${H-B+18}" text-anchor="middle" font-size="${yfs}" fill="var(--${narrow?'ink':'mute'})">${y}</text>`}
     if(said!=null){const xs=X(said);g+=`<line x1="${xs}" x2="${xs}" y1="${T-6}" y2="${H-B}" stroke="var(--ink)" stroke-width="1" opacity=".6"/>`;
       const lab=`voorspeld ${fmt(p.saidOn)}`,right=xs+8+lab.length*6.3<W-R;g+=`<text x="${right?xs+6:xs-6}" y="${T-10}" text-anchor="${right?'start':'end'}" font-size="12" font-weight="600" fill="var(--ink)">${lab}</text>`}
     const rp=r=>pathOf(said,ref,r.x,r.v,r.via).map(q=>X(q.x)+','+Y(q.v));
