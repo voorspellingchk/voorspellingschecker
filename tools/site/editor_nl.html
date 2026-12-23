@@ -397,7 +397,7 @@ function niceTicks(lo,hi,n=5){
 function chartPts(p){
   const hist=((p.metric&&p.metric.history)||[]).filter(h=>h&&h.date&&h.value!==''&&h.value!=null&&!isNaN(+h.value)).map(h=>({d:h.date,v:+h.value}));
   const hy=new Set(hist.map(h=>h.d.slice(0,4)));
-  const chk=(p.checks||[]).filter(c=>c.value!==''&&c.value!=null&&!isNaN(+c.value)&&!hy.has(c.date.slice(0,4))).map(c=>({d:c.date,v:+c.value}));
+  const chk=(p.checks||[]).filter(c=>c.value!==''&&c.value!=null&&!isNaN(+c.value)&&!hy.has((c.at||c.date).slice(0,4))).map(c=>({d:c.at||c.date,v:+c.value}));
   const pts=hist.concat(chk);
   if(!hist.length&&p.metric&&p.metric.baseline!=null&&p.metric.baseline!==''&&p.saidOn)pts.push({d:p.saidOn,v:+p.metric.baseline,b:1});
   return pts.sort((a,b)=>a.d.localeCompare(b.d));
@@ -448,8 +448,8 @@ function chart(p,box){
       routes.forEach(r=>{const up=r.v===Math.max(a.v,b.v);g+=`${ref!=null?`<polyline points="${rp(r).join(' ')}" fill="none" stroke="var(--yel)" stroke-dasharray="6 5" stroke-width="2"/>`:''}<circle cx="${X(r.x)}" cy="${Y(r.v)}" r="5" fill="none" stroke="var(--yel)" stroke-width="2"/><text x="${X(r.x)-10}" y="${up?Y(r.v)-12:Math.min(Y(r.v)+20,H-B-6)}" text-anchor="end" font-size="12" font-weight="600" fill="var(--yel)" stroke="var(--paper)" stroke-width="4" paint-order="stroke">${W<520?(up?'boven':'onder')+'grens':r.label?esc(r.label):`${up?'bovengrens':'ondergrens'}: ${nl(r.v)}${m.unit?' '+esc(m.unit):''}`}</text>`})}
     else if(said!=null)routes.forEach((r,i)=>{const op=i?.6:1;g+=`${ref!=null?`<polyline points="${rp(r).join(' ')}" fill="none" stroke="var(--yel)" stroke-dasharray="${i?'2 5':'6 5'}" stroke-width="2" opacity="${op}"/>`:''}<circle cx="${X(r.x)}" cy="${Y(r.v)}" r="5" fill="none" stroke="var(--yel)" stroke-width="2" opacity="${op}"/><text x="${X(r.x)-10}" y="${!i&&Y(r.v)+18<H-B-(Math.abs(X(r.x)-10-xn)<70?20:4)?Y(r.v)+18:Y(r.v)-12}" text-anchor="end" font-size="12" font-weight="600" fill="var(--yel)" opacity="${op}" stroke="var(--paper)" stroke-width="4" paint-order="stroke">${W<520?Math.floor(r.x):r.label?esc(r.label):`voorspeld: ${nl(r.v)}${m.unit?' '+esc(m.unit):''}`}</text>`});
     if(tr&&said!=null){const xe=Math.max(end!=null?end:x1,said+1,...pts.map(q=>yr(q.d)));g+=`<line x1="${X(said)}" y1="${Y(tr.at(said))}" x2="${X(xe)}" y2="${Y(tr.at(xe))}" stroke="var(--early)" stroke-width="2" stroke-dasharray="7 5"/><text x="${X(xe)-8}" y="${Y(tr.at(xe))+(tr.at(xe)>tgt?-9:17)}" text-anchor="end" font-size="12" fill="var(--early)" stroke="var(--paper)" stroke-width="4" paint-order="stroke">trend: ${nl(tr.at(xe))}</text>`}
-    const P=pts.map(q=>({x:X(yr(q.d)),y:Y(q.v),v:q.v,d:q.d})),last=P[P.length-1];
-    g+=`<g class="meas"${!played&&!anim?' opacity="0"':''}><polyline fill="none" stroke="var(--ink)" stroke-width="2" points="${P.map(o=>o.x+','+o.y).join(' ')}"/>`+pts.map(q=>`<circle cx="${X(yr(q.d))}" cy="${Y(q.v)}" r="${said!=null&&yr(q.d)>=said?4.5:3}" fill="${q.b?'var(--paper)':'var(--ink)'}" stroke="var(--ink)" stroke-width="1.5"><title>${fmt(q.d)}: ${q.v}</title></circle>`).join('')+`<circle class="head" r="6" fill="var(--ink)" stroke="var(--paper)" stroke-width="2" opacity="0"/><text class="vcount" x="${W-R}" y="${stack?15:T-10}" text-anchor="end" font-size="13" font-weight="700" fill="var(--ink)">${esc(cnt(last.d,last.v,true))}</text></g>`;
+    const P=pts.map(q=>({x:X(yr(q.d)),y:Y(q.v),v:q.v,d:q.d})),last=P[P.length-1],tight=P.length>2&&(last.x-P[0].x)/(P.length-1)<10;
+    g+=`<g class="meas"${!played&&!anim?' opacity="0"':''}><polyline fill="none" stroke="var(--ink)" stroke-width="2" points="${P.map(o=>o.x+','+o.y).join(' ')}"/>`+pts.map((q,i)=>`<circle cx="${X(yr(q.d))}" cy="${Y(q.v)}" r="${tight&&i<pts.length-1?1.2:said!=null&&yr(q.d)>=said?4.5:3}" fill="${q.b?'var(--paper)':'var(--ink)'}" stroke="var(--ink)" stroke-width="1.5"><title>${fmt(q.d)}: ${q.v}</title></circle>`).join('')+`<circle class="head" r="6" fill="var(--ink)" stroke="var(--paper)" stroke-width="2" opacity="0"/><text class="vcount" x="${W-R}" y="${stack?15:T-10}" text-anchor="end" font-size="13" font-weight="700" fill="var(--ink)">${esc(cnt(last.d,last.v,true))}</text></g>`;
     if(said!=null&&ref!=null)g+=`<circle cx="${X(said)}" cy="${Y(ref)}" r="6.5" fill="var(--yel)" stroke="var(--deep)" stroke-width="2"/>`;
     g+=`<a href="https://x.com/voorspellingchk" target="_blank" rel="noopener"><text x="${W-4}" y="${H-3}" text-anchor="end" font-size="10" fill="var(--mute)" opacity=".7">@voorspellingchk</text></a>`;
     s.innerHTML=g;
@@ -475,7 +475,7 @@ const chartLegend=p=>`<div class="legend" style="color:var(--mute);margin-top:8p
 /* ---------- overview ---------- */
 const FINAL=['correct','partial','incorrect'];
 const lastCheck=p=>(p.checks||[]).reduce((m,c)=>c.date>m?c.date:m,'');
-const numChecks=p=>(p.checks||[]).filter(c=>c.value!==''&&c.value!=null&&!isNaN(+c.value)).sort((a,b)=>a.date.localeCompare(b.date));
+const numChecks=p=>(p.checks||[]).filter(c=>c.value!==''&&c.value!=null&&!isNaN(+c.value)).map(c=>c.at?{...c,date:c.at}:c).sort((a,b)=>a.date.localeCompare(b.date));
 function tile(title,p,extra='',kicker=''){
   if(!p)return `<div class="tile"><h3>${title}</h3><p class="note">Nog niets om te tonen.</p></div>`;
   const v=p.verdict||'open';
